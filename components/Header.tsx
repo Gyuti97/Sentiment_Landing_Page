@@ -23,6 +23,7 @@ const Header: React.FC<HeaderProps> = ({ navigate, content, setLanguage, current
   const linkStyle = "text-[11px] uppercase tracking-mega text-charcoal/70 hover:text-charcoal transition-all relative py-1 after:absolute after:bottom-0 after:left-0 after:w-0 hover:after:w-full  after:h-[1px]  after:bg-charcoal/80 after:transition-all after:duration-300 font-normal";
 
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, page: string, anchor?: string) => {
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
     navigate(page, anchor);
     setMenuOpen(false);
@@ -68,14 +69,14 @@ const Header: React.FC<HeaderProps> = ({ navigate, content, setLanguage, current
               </a>
             </div>
             <nav className="flex space-x-6">
-              <a href="#about" onClick={(e) => handleNavClick(e, 'about')} className={linkStyle}>{content.nav.about}</a>
-              <a href="#gallery" onClick={(e) => handleNavClick(e, 'gallery')} className={linkStyle}>{content.nav.gallery}</a>
+              <a href="/about" onClick={(e) => handleNavClick(e, 'about')} className={linkStyle}>{content.nav.about}</a>
+              <a href="/gallery" onClick={(e) => handleNavClick(e, 'gallery')} className={linkStyle}>{content.nav.gallery}</a>
             </nav>
           </div>
 
           {/* BRAND LOGO: Centered perfectly */}
           <div className="flex justify-start lg:justify-center items-center lg:w-1/3">
-            <a href="#" onClick={(e) => handleNavClick(e, 'main')} className="text-xl md:text-2xl font-serif font-bold tracking-[0.25em] uppercase hover:opacity-75 transition-opacity duration-300">
+            <a href="/" onClick={(e) => handleNavClick(e, 'main')} className="text-xl md:text-2xl font-serif font-bold tracking-[0.25em] uppercase hover:opacity-75 transition-opacity duration-300">
               Sentiment
             </a>
           </div>
@@ -83,11 +84,11 @@ const Header: React.FC<HeaderProps> = ({ navigate, content, setLanguage, current
           {/* DESKTOP NAV RIGHT: Info/Contact + Book Now Pill */}
           <div className="hidden lg:flex items-center justify-end space-x-8 w-1/3">
             <nav className="flex space-x-6 items-center">
-              <a id="nav-info-contact-desktop" href="#info" onClick={(e) => handleNavClick(e, 'info')} className={linkStyle}>{content.nav.info}</a>
+              <a id="nav-info-contact-desktop" href="/info" onClick={(e) => handleNavClick(e, 'info')} className={linkStyle}>{content.nav.info}</a>
               <LanguageSwitcher />
             </nav>
             <a 
-              href="#booking" 
+              href="/booking"
               onClick={(e) => handleNavClick(e, 'booking')} 
               className="text-[10px] uppercase tracking-mega border border-charcoal/30 text-charcoal hover:bg-charcoal hover:border-charcoal hover:text-off-white px-6 py-2.5 rounded-full transition-all duration-300 font-light font-sans shadow-sm hover:shadow-md"
             >
@@ -109,18 +110,18 @@ const Header: React.FC<HeaderProps> = ({ navigate, content, setLanguage, current
         {menuOpen && (
           <div className="lg:hidden bg-off-white border-t border-charcoal/5 py-8 absolute top-[100%] left-0 w-full shadow-lg">
             <nav className="flex flex-col items-center space-y-6 px-6">
-              <a href="#about" onClick={(e) => handleNavClick(e, 'about')} className={linkStyle}>{content.nav.about}</a>
-              <a href="#gallery" onClick={(e) => handleNavClick(e, 'gallery')} className={linkStyle}>{content.nav.gallery}</a>
-              <a id="nav-info-contact-mobile" href="#info" onClick={(e) => handleNavClick(e, 'info')} className={linkStyle}>{content.nav.info}</a>
+              <a href="/about" onClick={(e) => handleNavClick(e, 'about')} className={linkStyle}>{content.nav.about}</a>
+              <a href="/gallery" onClick={(e) => handleNavClick(e, 'gallery')} className={linkStyle}>{content.nav.gallery}</a>
+              <a id="nav-info-contact-mobile" href="/info" onClick={(e) => handleNavClick(e, 'info')} className={linkStyle}>{content.nav.info}</a>
               <a 
-                href="#booking" 
+                href="/booking"
                 onClick={(e) => handleNavClick(e, 'booking')} 
                 className="text-[10px] uppercase tracking-mega border border-charcoal/30 text-charcoal hover:bg-charcoal hover:text-off-white px-8 py-3 rounded-full transition-all duration-300 font-light font-sans w-full max-w-xs text-center inline-block"
               >
                 {currentLanguage === 'en' ? 'BOOK NOW' : 'FOGLALÁS'}
               </a>
               <div className="flex items-center space-x-6 pt-4 border-t border-charcoal/5 w-full justify-center">
-                <a href="https://www.instagram.com/sentimentsocialclub/" target="_blank" rel="noopener noreferrer" className="text-charcoal/60 hover:text-charcoal">
+                <a href="https://www.instagram.com/clubsentiment/" target="_blank" rel="noopener noreferrer" className="text-charcoal/60 hover:text-charcoal">
                   <Instagram className="w-4 h-4" />
                 </a>
                 <a href="https://www.facebook.com/profile.php?id=61567471132497" target="_blank" rel="noopener noreferrer" className="text-charcoal/60 hover:text-charcoal">

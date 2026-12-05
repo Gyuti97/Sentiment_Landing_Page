@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Facebook, Instagram, X } from 'lucide-react';
-import { AnimatePresence, motion } from 'motion/react';
+import { motion } from 'motion/react';
 
 interface FooterProps {
   content: {
@@ -16,8 +16,13 @@ interface FooterProps {
 
 const Footer: React.FC<FooterProps> = ({ content }) => {
   const [modalType, setModalType] = useState<'imprint' | 'gtc' | null>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
 
-  const closeModal = () => setModalType(null);
+  useEffect(() => {
+    if (modalType) dialogRef.current?.showModal();
+  }, [modalType]);
+
+  const closeModal = () => dialogRef.current?.close();
 
   return (
     <footer className="bg-off-white text-charcoal py-16 border-t border-charcoal/5 select-none relative z-40">
@@ -61,23 +66,21 @@ const Footer: React.FC<FooterProps> = ({ content }) => {
       </div>
 
       {/* Modal Popup Window */}
-      <AnimatePresence>
         {modalType && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-md"
-            onClick={closeModal}
+          <dialog
+            ref={dialogRef}
+            aria-labelledby="footer-modal-title"
+            className="fixed inset-0 m-0 h-full w-full max-h-none max-w-none border-0 bg-transparent p-4 open:flex open:items-center open:justify-center backdrop:bg-black/40 backdrop:backdrop-blur-md"
+            onClose={() => setModalType(null)}
+            onClick={(event) => {
+              if (event.target === event.currentTarget) closeModal();
+            }}
           >
             <motion.div
               initial={{ scale: 0.95, opacity: 0, y: 15 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}
-              exit={{ scale: 0.95, opacity: 0, y: 15 }}
               transition={{ type: 'spring', duration: 0.5, bounce: 0.1 }}
               className="relative w-full max-w-xl bg-off-white border border-charcoal/15 rounded-lg p-8 md:p-10 shadow-2xl overflow-y-auto max-h-[85vh] text-left"
-              onClick={(e) => e.stopPropagation()}
             >
               <button
                 onClick={closeModal}
@@ -89,7 +92,7 @@ const Footer: React.FC<FooterProps> = ({ content }) => {
 
               {modalType === 'imprint' ? (
                 <div>
-                  <h2 className="font-serif text-2xl md:text-3xl font-bold tracking-wider text-charcoal uppercase mb-6">
+                  <h2 id="footer-modal-title" className="font-serif text-2xl md:text-3xl font-bold tracking-wider text-charcoal uppercase mb-6">
                     {content.imprintTitle}
                   </h2>
                   <div className="w-12 h-[1px] bg-charcoal/25 mb-6" />
@@ -100,7 +103,7 @@ const Footer: React.FC<FooterProps> = ({ content }) => {
                 </div>
               ) : (
                 <div>
-                  <h2 className="font-serif text-2xl md:text-3xl font-bold tracking-wider text-charcoal uppercase mb-6">
+                  <h2 id="footer-modal-title" className="font-serif text-2xl md:text-3xl font-bold tracking-wider text-charcoal uppercase mb-6">
                     {content.gtcTitle}
                   </h2>
                   <div className="w-12 h-[1px] bg-charcoal/25 mb-6" />
@@ -110,9 +113,8 @@ const Footer: React.FC<FooterProps> = ({ content }) => {
                 </div>
               )}
             </motion.div>
-          </motion.div>
+          </dialog>
         )}
-      </AnimatePresence>
     </footer>
   );
 };

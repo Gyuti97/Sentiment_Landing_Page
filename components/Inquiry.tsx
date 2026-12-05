@@ -12,6 +12,7 @@ interface InquiryProps {
 
 const Inquiry: React.FC<InquiryProps> = ({ navigate, content }) => {
   const handleBookClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
     navigate('booking');
   };
@@ -33,7 +34,7 @@ const Inquiry: React.FC<InquiryProps> = ({ navigate, content }) => {
           {content.body}
         </p>
         <a 
-          href="#booking" 
+          href="/booking"
           onClick={handleBookClick}
           className="inline-block mt-12 bg-charcoal text-off-white py-4 px-14 text-xs uppercase tracking-mega hover:bg-charcoal/90 transition-all duration-350 rounded-none font-light shadow-sm"
         >

@@ -61,8 +61,11 @@ const Specialization: React.FC<SpecializationProps> = ({ navigate, content }) =>
           ))}
         </div>
         <a 
-          href="#" 
-          onClick={(e) => { e.preventDefault(); navigate('gallery'); }}
+          href="/gallery"
+          onClick={(e) => {
+            if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+            e.preventDefault(); navigate('gallery');
+          }}
           className="inline-block mt-20 border border-charcoal/30 text-charcoal/80 py-3.5 px-12 text-xs uppercase tracking-widest hover:bg-charcoal hover:text-off-white hover:border-charcoal transition-all duration-500 rounded-none font-light"
         >
           {content.button}
