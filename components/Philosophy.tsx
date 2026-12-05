@@ -17,6 +17,7 @@ interface PhilosophyProps {
 
 const Philosophy: React.FC<PhilosophyProps> = ({ navigate, content }) => {
   const handleAboutClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
     navigate('about');
   };
@@ -48,7 +49,7 @@ const Philosophy: React.FC<PhilosophyProps> = ({ navigate, content }) => {
               {content.body}
             </p>
             <a 
-              href="#about" 
+              href="/about"
               onClick={handleAboutClick}
               className="inline-block mt-10 border border-charcoal/30 text-charcoal/80 py-3.5 px-10 text-xs uppercase tracking-widest hover:bg-charcoal hover:text-off-white hover:border-charcoal transition-all duration-500 rounded-none font-light"
             >

@@ -252,12 +252,12 @@ const Gallery: React.FC<GalleryProps> = ({ content, currentLanguage = 'en', navi
                   <span className="font-serif text-lg font-light text-charcoal/40">✦</span>
                 </div>
                 <h3 className="font-serif text-2xl font-light tracking-wide mb-4">
-                  {currentLanguage === 'hu' ? 'Hamarosan Új Flash Tervek' : 'New Flashes Coming Soon'}
+                  {currentLanguage === 'hu' ? 'Folyamatosan frissülő flash minták' : 'Regularly Updated Flash Designs'}
                 </h3>
                 <p className="font-sans text-sm text-charcoal/60 leading-relaxed mb-10 max-w-[40ch]">
                   {currentLanguage === 'hu'
-                    ? 'Az elérhető flash minták hamarosan itt lesznek láthatóak. Ha saját ötleted van, vagy egyedi tervezést szeretnél, küldj bátran egy ajánlatkérést!'
-                    : 'Available flash designs will be uploaded here. If you have an idea in mind or would like a custom piece, please feel free to send a booking inquiry!'
+                    ? 'A folyamatosan frissülő flash minták itt láthatóak. Ha saját ötleted van, vagy egyedi tervezést szeretnél, küldj bátran egy ajánlatkérést!'
+                    : 'Find my regularly updated flash designs here. If you have an idea in mind or would like a custom piece, please feel free to send a booking inquiry!'
                   }
                 </p>
                 {navigate && (

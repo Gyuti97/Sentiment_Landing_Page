@@ -47,7 +47,7 @@ const Contact: React.FC<ContactProps> = ({ content, isSubpage }) => {
           <div className={`flex flex-col justify-between space-y-6 ${isSubpage ? '' : 'lg:pl-12'}`}>
             <div className="w-full max-w-md">
               <h3 className="text-[10px] uppercase tracking-mega text-charcoal/40 mb-3 flex items-center font-light">
-                <MapPin className="w-3.5 h-3.5 mr-2 stroke-[1.25]" /> {content.tag === 'The Essentials' || isSubpage ? 'Location' : 'Helyszín'}
+                <MapPin className="w-3.5 h-3.5 mr-2 stroke-[1.25]" /> {content.title}
               </h3>
               <a 
                 href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(content.address)}`}

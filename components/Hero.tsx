@@ -103,8 +103,11 @@ const Hero: React.FC<HeroProps> = ({ navigate, content, currentLanguage }) => {
             transition={{ duration: 1.2, delay: 0.6 }}
           >
             <a 
-              href="#booking" 
-              onClick={(e) => { e.preventDefault(); navigate('booking'); }}
+              href="/booking"
+              onClick={(e) => {
+                if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                e.preventDefault(); navigate('booking');
+              }}
               className="font-serif text-[11px] md:text-xs uppercase tracking-mega font-medium border-b border-charcoal/40 pb-1 text-charcoal/95 hover:text-charcoal pr-0.5 hover:border-charcoal transition-all duration-300 inline-block font-serif tracking-[0.18em]"
             >
               {currentLanguage === 'en' ? "LET'S START TODAY" : "KEZDJÜK EL MA"}
